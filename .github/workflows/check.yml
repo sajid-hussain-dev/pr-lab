@@ -1,0 +1,8 @@
+name: PR Check
+on: pull_request
+jobs:
+validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -f app.txt && ! grep -q "BUG" app.txt
